@@ -426,6 +426,14 @@ $$
 
 즉, noise와 outlier에 강하고 (noise point로 지정되면 아예 cluster에서 빼버림) 다양한 shape(모양)과 size(크기)의 cluster들을 처리할 수 있는 장점을 가짐.
 
+> HDBSCAN (Hierarchical Density-Based Spatial Clustering of Applications with Noise) 을 보다 권함.
+> 
+> DBSCAN은 고정된 radius(반경) `eps` 하나로 density(밀도) 기준을 정하는 반면,
+> HDBSCAN은 `eps` 없이 모든 density level에 걸친 cluster hierarchy(계층)를 만들고 그중 stable cluster를 선택하는 방식임.
+>
+> * DBSCAN은 `eps` 안에 sample이 `min_samples`개 이상 있는 core point들을 연결하여 cluster를 구성하며, 모든 영역에 같은 `eps`를 적용하므로 density가 서로 다른 cluster들을 함께 찾기 어려움.
+> * HDBSCAN은 mutual reachability distance(주변 density를 반영한 거리)로 minimum spanning tree를 만들어 hierarchy를 구하고, `min_cluster_size`보다 작은 branch를 제거한 뒤 넓은 density 범위에서 유지되는 cluster를 선택하므로 density가 서로 다른 cluster도 찾을 수 있음.
+
 **필수 용어:**
 
 * Density : 지정된 반경($\epsilon$) 내의 데이터 포인트의 갯수
