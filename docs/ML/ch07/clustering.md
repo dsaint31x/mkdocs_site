@@ -300,6 +300,11 @@ $$
 Similarity matrix에서 $s_{kk}$는 자기 자신과의 similarity로 원래는 계산으론 0이 되나, hyper-parameter `preference` 값으로 대체되어 sample $k$가 exemplar(cluster의 대표 sample)로 선택되기에 얼마나 적합한지를 나타낸다.
 즉, $s_{kk}$는 더 이상 자기 자신과의 유사도를 의미하지 않으므로, 다른 sample과의 similarity $s_{ik}$가 $s_{kk}$보다 커도 모순이 아니다.
 
+> affinity와 similarity가 혼용됨:
+>
+> affinity matrix는 점들 사이의 similarity를 담은 행렬을 가리킴 (spectral clustering의 경우).
+> scikit-learn의 AffinityPropagation에서도 affinity_matrix_는 $S$ 라고 부름.
+
 ---
 
 ### responsibility 계산
@@ -322,7 +327,7 @@ responsibility $r_{ik}$는
 * target sample $\textbf{x}_k$를 제외한 나머지 sample들간의 affinity(친화도)를 고려한다.
 
 > 자신과 성향이 유사한 사람에게 투표하는 것을 생각하면 **similarity와 responsibility가 비례하는 관계** 임을 쉽게 이해할 수 있고,  
-> 다른 후보에 대해 보다 높은 affinity를 가질 경우, $\textbf{x}_k$에 투표할 확률이 내려가는 점에서 뒤의 minus term도 이해할 수 있음.
+> 다른 후보에 대해 보다 높은 affinity(~similarity)를 가질 경우, $\textbf{x}_k$에 투표할 확률이 내려가는 점에서 뒤의 minus term도 이해할 수 있음.
 
 식은 다음과 같음:
 
@@ -373,7 +378,9 @@ $$a_{kk}=\sum_{i^\prime ne k}\max(0,r_{i^\prime k})$$
 ### Hyper-parameters
 
 `Preference`
-: 각 data point들이 얼마다 exemplar로 선택될 가능성이 높은지를 지정하는 것으로, 높은 값을 부여할수록 더 많은 data point들이 exemplar가 되어서 그 결과 작은 클러스터가 더 많이 생기게 됩니다. 반대로 preference가 작을수록, 적은 수의 사이즈가 큰 클러스터가 만들어지는 경향이 있습니다.
+: 각 data point들이 얼마다 exemplar로 선택될 가능성이 높은지를 지정하는 것으로,  
+높은 값을 부여할수록 더 많은 data point들이 exemplar가 되어서 그 결과 작은 클러스터가 더 많이 생기게 됨.  
+반대로 preference가 작을수록, 적은 수의 사이즈가 큰 클러스터가 만들어지는 경향이 있음.
 
 > Preference는 위의 수식에서 Similarity Matrix의 main diagonal $s_{kk}$을 가리키고 있음.
 
