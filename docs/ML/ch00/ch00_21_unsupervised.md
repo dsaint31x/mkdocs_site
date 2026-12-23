@@ -42,14 +42,14 @@ ML 또는 Data Mining으로 찾아낸 데이터들의 특성 또는 분포를 2�
 `Outlier Detection` (이상치 탐지)
 : 전체 데이터셋 내에서 비정상적인 패턴이나 관측치를 식별하는 task.  
 `Novelty Detection`과 매우 유사하나  
-:
-: * 차이점은 ***비정상적인 패턴과 관측치를 포함한 데이터로 모델 훈련*** 시키기 때문에
-: * "훈련데이터셋"에 outlier(이상치)가 포함되어 있다는 점임.  
+
+    * 차이점은 ***비정상적인 패턴과 관측치를 포함한 데이터로 모델 훈련*** 시키기 때문에
+    * "훈련데이터셋"에 outlier(이상치)가 포함되어 있다는 점임.  
 
 > Outlier Detection의 경우,
 > 대다수 샘플과 크게 차이가 나며 숫자가 매우 적은 outlier 데이터 instance를
 > 일반적인 데이터 instance로 부터 분류되도록 훈련.  
-> 정상 데이터 분포를 모델링하면서 통계적으로 멀리 떨어진 점을 outlier로 판단
+> 정상 데이터 분포를 모델링하면서 통계적으로 멀리 떨어진 점을 outlier로 판단  
 > (예: k-NN, clustering, density estimation)
 
 `Novelty Detection` (특이치 탐지)
@@ -87,7 +87,7 @@ Clustering:
 * [Gaussian Mixture Model](https://ds31x.tistory.com/724)
 * [Hierarchical Clustering](../ch07/clustering.md#hierarchical-clustering)
 * One-class SVM
-* [Isolation Forest](https://ds31x.tistory.com/542)
+* [Isolation Forest](https://ds31x.tistory.com/542) : 대표적인 outlier detection
 
 Dimensionality Reduction:
 
