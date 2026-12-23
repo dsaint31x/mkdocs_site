@@ -30,7 +30,7 @@ Dimensionality Reduction과 함께, **Unsupervised Learning의 대표적인 Task
 > 일부 문헌에서는  
 > unsupervised learning의 tasks에서  
 > 특정 application에 상관없이 unsupervised learning algorithm이 해결해야하는 ***general task*** 로서   
-> clustering과  density estimation, dimension transformation을 언급한다.
+> **clustering** 과  **density estimation**, **dimension transformation** 을 언급한다.
 
 Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의하고 있느냐에 따라 구별된다).
 
@@ -100,7 +100,7 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
 * K-Means++ : 초기 centroids의 분포를 효과적으로 수행(초기 centroids가 서로 가급적 멀리 떨어지도록 할당)하여 최적이 아닌 solution으로 converge할 확률을 낮춤
     * David Arthur and Sergei Vassilvitskii, 2007
     * [k-means++: The Advantages of Careful Seeding.](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf)
-* MiniBatchKMeans : 각 iteration에서 전체 dataset을 사용하지 않고 mini-batch를 이용하여 3-4배의 수렴속도 향상을 가져옴. 단 원래의 방식보다 inertia (=within-cluster SSE)가 좀 더 크게 나올 수 있음(클수로 안 좋음).
+* MiniBatchKMeans : 각 iteration에서 전체 dataset을 사용하지 않고 mini-batch를 이용하여 3-4배의 수렴속도 향상을 가져옴. 단 원래의 방식보다 inertia (=within-cluster SSE)가 좀 더 크게 나올 수 있음(클수록 안 좋음).
     * Davide Sculley, 2010
     * abstract [Web-Scale k-means Clustering](https://dl.acm.org/doi/abs/10.1145/1772690.1772862)
     * [scikit-learn docs.](https://scikit-learn.org/stable/auto_examples/cluster/plot_mini_batch_kmeans.html#sphx-glr-auto-examples-cluster-plot-mini-batch-kmeans-py)  
