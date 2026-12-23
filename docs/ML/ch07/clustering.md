@@ -1,12 +1,27 @@
+---
+title: Clustering (군집)
+description: K-Means, Hierarchical Clustering, Affinity Propagation, DBSCAN 및 군집 검증 지표 정리
+date: 2023-02-17
+updated: 2026-12-23
+tags:
+  - ml
+  - clustering
+  - k-means
+  - dbscan
+  - affinity propagation
+---
+
 # Clustering (군집)
 
 feature space에서 가까운(=유사한) sample들을 모아 하나의 cluster로 묶는 task.
 
 * input : label이 되어있지 않은 training data
 * output : 유사한 sample들이 묶여있는 cluster
-* hyper-parameter : cluster 를 몇개 지정할지 (명시적으로 cluster의 수를 입력받는 경우도 있으나 간접적으로 이를 결정하는 값( self similarity등)을 요구하기도 함)를 보통 hyper-parameter로 요구.
+* hyper-parameter : cluster 를 몇개 지정할지를 보통 hyper-parameter로 요구.
+    * 명시적으로 cluster의 수를 입력받는 경우가 일반적.
+    * 간접적으로 이를 결정하는 값(self similarity등)을 요구하는 경우도 있음.
 
-> 쉽게 애기하면,  
+> 쉽게 얘기하면,  
 > 비슷한 data points(sample)를 묶어서 하나의 cluster (군집, group)에 할당하여 분류하는 task임.  
 > classification과의 차이는 label의 유무임.
 
@@ -29,7 +44,9 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
 
 > Elliptical clustering에서 가장 많이 사용되는 Gaussian Mixture Model은 이 문서에서 다루지 않는다.  
 > Gaussian Mixture Model은 clustering 외의 분야에서도 많이 사용되는 probability model이다.  
-> GMM에 대해 좀 더 알고 샆다면, 다음 URL을 참고하라. [ratsgo's SPEECHBOOK: Gaussian Mixture Model](https://ratsgo.github.io/speechbook/docs/am/gmm)
+> GMM에 대해 좀 더 알고 싶다면, 다음 URL을 참고하라.  
+>
+> * [Gaussian Mixture Model 간략 정리](https://ds31x.tistory.com/724)
 
 ---
 
@@ -255,7 +272,7 @@ Ref.: [Brendan J. Frey et al., “Clustering by Passing Messages Between Data Po
 
 > K-Means는 Not-flat geometry(데이터가 존재하는 부분 공간이 선형이 아닌 굽어져 있는 경우) space처럼
 > euclidean distance를 쓰기 어려운 경우에는 성능이 그리 좋지 않음.
-> 반면, AP는 nearest-neighbor graph여서 보다 나은 것처럼 scikit-learning에선 언급되고 있으나, 역시 높은 성능은 아닌 듯 하다.
+> 반면, AP는 nearest-neighbor graph여서 보다 나은 것처럼 scikit-learn에선 언급되고 있으나, 역시 높은 성능은 아닌 듯 하다.
 
 ---
 
@@ -302,7 +319,7 @@ $$r_{ik}=s_{ik}-\underset{k^\prime \ne k}{\max}(a_{ik^\prime}+s_{ik^\prime})$$
 responsibility $r_{ik}$는 
 
 * sample $\textbf{x}_i$와 sample $\textbf{x}_k$간의 similarity가 높을수록 커지고,
-* sample $\textbf{x}_i$가 다른 sample $\textbf{x}_{k^\prime}$과 affinitiy, $(a_{ik^\prime}+s_{ik^\prime})$가 클수록 작아진다.
+* sample $\textbf{x}_i$가 다른 sample $\textbf{x}_{k^\prime}$과 affinity, $(a_{ik^\prime}+s_{ik^\prime})$가 클수록 작아진다.
 * 즉, sample $\textbf{x}_i$ 주변에 exemplar로 적합한 sample $\textbf{x}_k^\prime$ 이 있다면, sample $\textbf{x}_k$ 는 $\textbf{x}_i$에 대해 낮은 responsibility를 가진다. 
 * responsibility $r_{ik}$가 양수이면서 커지면, sample $\textbf{x}_k$ 가 대표가 될 가능성이 커짐.
 
@@ -462,7 +479,7 @@ end for
 
 * 오른쪽 하단의 경우, DBSCAN이 극단적으로 잘 동작하지 않음을 보여준다.
 * epsilon (`eps`)가 작기 때문에 density가 낮은 영역의 points은 모두 noise(파란색)가 됨.
-* density 다양한 경우, 성능이 나뻐지는 특성을 보여주고 있음.
+* density 다양한 경우, 성능이 나지는 특성을 보여주고 있음.
 
 또한 DBSCAN도 Euclidean distance에 기반(밀도를 구하기 위해서 사용)을 두고 있으며, 이 때문에 high dimensional dataset에서는 좋은 결과가 나오기 어렵다.
 
@@ -494,7 +511,7 @@ end for
   
 $$\text{WSSE}=\sum_{i}\sum_{\textbf{x} \in C_i} (\textbf{x}-\textbf{c}^\text{center}_i)^2$$
 
-> `KMeans` 객체에서 `intertia_`에 저장됨.
+> `KMeans` 객체에서 `inertia_`에 저장됨.
 
 #### `Cluster Separation` (군집 분리도)  
 
