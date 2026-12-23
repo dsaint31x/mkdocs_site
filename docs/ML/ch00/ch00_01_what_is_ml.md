@@ -9,7 +9,7 @@ tags:
   - introduction
 ---
 
-![](./img/MLdef.webp)
+![](./img/MLdef.webp){style="display: block; margin: 0 auto; width: 600px}
 
 # Machine Learning (ML)이란?
 
