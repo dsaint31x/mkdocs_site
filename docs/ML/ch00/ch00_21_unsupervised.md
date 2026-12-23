@@ -87,7 +87,7 @@ Clustering:
 * [Gaussian Mixture Model](https://ds31x.tistory.com/724)
 * [Hierarchical Clustering](../ch07/clustering.md#hierarchical-clustering)
 * One-class SVM
-* Isolation Forest
+* [Isolation Forest](https://ds31x.tistory.com/542)
 
 Dimensionality Reduction:
 
