@@ -558,11 +558,16 @@ $$\begin{aligned}
 * $\textbf{c}^\text{center}_\text{global}$ 는 전체 데이터의 전역 평균임.
 
 
-> `KMeans` 객체에서 BSS는 `intertia_` 와 TSS를 이용하여 따로 구해야 함..
+> `KMeans` 객체에서 BSS는 `intertia_` 와 TSS를 이용하여 따로 구해야 함.
 
 #### `Silhouette Coefficient` (실루엣 계수)  
 
 : cohesion과 separation을 조합한 silhouette function을 모든 data point에서 개별로 구하고 이들의 평균을 구하여 하나의 숫자로 cluster가 잘되었는지를 나타냄.  
+
+> elliptical cluster의 경우나, cluster들의 spread (퍼진 정도)가 각각 다른 경우엔 적절치 못할 수 있음.
+> 이같은 경우엔
+> GMM 과 같이 likelihood가 정의되는 확률 모델을 사용하고,
+> likelihood 기반의 BIC (Bayesian Information Criterion) 또는 AIC (Akaike Information Criterion) 을 사용하는 게 나음.
 
 <figure markdown>
 ![](./img/graph_based_view_of_cluster_cohension_separation.png){width="500" align="center"}
