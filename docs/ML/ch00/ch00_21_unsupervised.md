@@ -81,6 +81,7 @@ Dimensionality Reduction과 [Representation Learning](./ch00_00_intro.md#represe
 * [k-Means, k-Medoids](https://dsaint31.me/mkdocs_site/ML/ch07/clustering/#k-means)
 * [Affinity Propagation Clustering](https://dsaint31.me/mkdocs_site/ML/ch07/clustering/#affinity-propagation-clustering)
 * [Density-Based Spatial Clustering of Applications with Noise (DBSCAN)](https://dsaint31.me/mkdocs_site/ML/ch07/clustering/#density-based-spatial-clustering-of-applications-with-noise-dbscan)
+* [Gaussian Mixture Model](https://ds31x.tistory.com/724)
 * [Hierarchical Clustering](../ch07/clustering.md#hierarchical-clustering)
 * One-class SVM
 * Isolation Forest
