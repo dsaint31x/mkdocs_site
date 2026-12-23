@@ -24,7 +24,7 @@ Machine Learning (ML)이 기존의 **explicit programming** 보다 유용한 경
 * 또한 spam mail을 발송하는 이들이 **해당 filter의 rule을 피하는 방식** 으로 메일을 만들기 때문에 점점 더 많은 키워드가 필요해지고, 최근 spam 메일에 맞춰 **rule의 갱신이 지속적으로 필요** 하다. 
 
 ML의 경우, data로부터 computer가 직접 rule을 만들어내기 때문에 구현물에서 개발자가 수정을 해줄 필요가 없다.  
-**즉, 한번 개발된 model로 충분** 하다.  
+**즉, 한 번 개발된 model로 충분** 하다.  
 대신 최신 spam 메일에 대한 데이터를 학습 데이터로 해당 model에 공급해주어 model을 갱신(학습을 통해 model parameters의 갱신을 의미)해주면 된다. Online Learning 등의 기술을 적용하면 **학습 데이터의 변화에 대해 자동적으로 최적화되는 모델** 을 얻을 수 있다.
 
 <figure markdown>
@@ -43,13 +43,13 @@ ML의 경우, data로부터 computer가 직접 rule을 만들어내기 때문에
 * **통역** 등을 들 수 있다. 
 
 **기존의 explicit programming으로는 사람 수준으로 음성이나 영상을 인식하기가 매우 어렵다.**  
-기존의 **feature engineering** 으로는 음성과 영상에 대한 **적절한 representation** 이 쉽지 않았기 때문인데, 최근의 **deep learning** 과 같은 ML 기법들을 통해 일부 task에서는 인간보다 높은 정확도와 재현성을 보이는 것도 가능해주고 있다. 
+기존의 **feature engineering** 으로는 음성과 영상에 대한 **적절한 representation** 이 쉽지 않았기 때문인데, 최근의 **deep learning** 과 같은 ML 기법들을 통해 일부 task에서는 인간보다 높은 정확도와 재현성을 보이는 것도 가능해고 있다. 
 
 ---
 
-**4번의 경우**는 사실 `ML` 보다는 **data mining** 이 적절한 경우이다.  
+**4번의 경우** 는 사실 `ML` 보다는 **data mining** 이 적절한 경우이다.  
 
-* 하지만, `ML`의 많은 기법들(모두는 아님)이 특정 결과를 도출하는데 어떤 요소가 얼만큼의 영향을 끼쳤는지를 정량적으로 **제시해줄 수 있으며**, 
+* 하지만, `ML`의 많은 기법들(모두는 아님)이 특정 결과를 도출하는데 어떤 요소가 얼만큼의 영향을 끼쳤는지를 정량적으로 **제시해 줄 수 있으며**, 
 * 이를 통해 사람들에게 데이터의 분포나 해당 문제 해결에 필요한 **insight** 를 제공해줄 수 있다.  
 
-주의할 점은 **deep learning** 은 이같이 모델의 결과가 왜 이렇게 나왔는지를 해석하기가 다른 ML algorithms과 달리 매우 어렵다. 때문에 **Explainable AI (XAI)** 나 **Class Activation Map (CAM)** 과 같은 기술들이 꾸준히 연구 개발되고 있다. 이들 기술이 충분히 발전한다면 DL도 이같은 문제에서도 활용 가능성이 보다 높아질 것으로 기대된다.
+주의할 점은 deep learning은 transparent ML algorithms와 달리 모델의 결과가 왜 이렇게 나왔는지 해석하기가 매우 어렵다는 점이다. 때문에 **Explainable AI (XAI)** 나 **Class Activation Map (CAM)** 과 같은 기술들이 꾸준히 연구 개발되고 있다. 이들 기술이 충분히 발전한다면 DL도 이같은 문제에서도 활용 가능성이 보다 높아질 것으로 기대된다.
