@@ -82,8 +82,8 @@ ML은 다음으로 구성된다고도 생각할 수 있다.
 **Evaluation**
 
 - Representation 의 결괏값이 수행하고자하는 task를 얼마나 잘 수행하는지 판정.
-    - [Root Mean Squared Error (RMSE)](https://www.notion.so/Root-Mean-Squared-Error-RMSE-d2da420a632545f6bde38db4507abcb2)
-    - [Mean Absolute Error (MAE)](https://www.notion.so/Mean-Absolute-Error-MAE-8ba37f490ddd4700af4a8a1cd60fa48d)
+    - [Root Mean Squared Error (RMSE)](https://dsaint31.tistory.com/999#Root%20Mean%20Squared%20Error%20(RMSE)-1-9)
+    - [Mean Absolute Error (MAE)](https://dsaint31.tistory.com/999#Mean%20Absolute%20Error%20(MAE)-1-7)
 
 
 **Optimization**
