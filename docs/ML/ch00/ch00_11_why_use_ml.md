@@ -3,6 +3,8 @@ title: Why Use Machine Learning
 tags: [machine-learning, ml, explicit-programming, rule-based-ai, spam-filter, deep-learning]
 ---
 
+![](./img/ml_pros){style="display: block; margin: 0 auto; width: 600px"}
+
 # ML이 유용한 경우.
 
 Machine Learning (ML)이 기존의 **explicit programming** 보다 유용한 경우는 다음과 같다.
