@@ -58,7 +58,7 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
 
 * K-Means는 Cluster에 속한 멤버의 ***mean*** 에 해당하는 centroid 를 cluster center로 사용함.
     * Centroid는 mean을 사용하기 때문에,
-    * Euclidean distance를 암묵적으로 가정함.  
+    * 각 cluster의 variance가 같음(등분산 그룹)과 Euclidean distance 사용을 암묵적으로 가정함.  
 * 구현 및 적용이 간단하고 매우 빠른 속도를 보이는 장점을 가짐.
 
 > K-Means의 변형인 `K-Medoids`는  
@@ -69,7 +69,7 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
 > * K-Medoids가 조금 더 연산량이 많다는 단점을 가지나,  
 > * Medoids 의 선택이 ***distance 의 합을 최소화하는 실제 데이터 포인트들*** 로 이루어지므로
 > * Euclidean distance가 아닌 Hamming distance, Manhattan distance 등을 보다 쉽게 사용가능하며
-> * outlier에 덜 민감하다는 장점을 가짐.
+> * **K-Means보다 K-Medoids가 outlier에 덜 민감하다는 장점** 을 가짐.
 > * 실제 data point를 중심으로 삼기 때문에 초기값으로 인한 영향이 보다 줄어들게 됨
 
 * [medoid란?](https://ds31x.blogspot.com/2023/08/ml-medoid.html)
