@@ -19,7 +19,7 @@ feature space에서 가까운(=유사한) sample들을 모아 하나의 cluster�
 * output : 유사한 sample들이 묶여있는 cluster
 * hyper-parameter : cluster 를 몇개 지정할지를 보통 hyper-parameter로 요구.
     * 명시적으로 cluster의 수를 입력받는 경우가 일반적.
-    * 간접적으로 이를 결정하는 값(self similarity등)을 요구하는 경우도 있음.
+    * 간접적으로 이를 결정하는 값(self similarity와 같은 `preference`등)을 요구하는 경우도 있음.
 
 > 쉽게 얘기하면,  
 > 비슷한 data points(sample)를 묶어서 하나의 cluster (군집, group)에 할당하여 분류하는 task임.  
@@ -257,7 +257,11 @@ Ref.: [Brendan J. Frey et al., “Clustering by Passing Messages Between Data Po
 
 > `affinity` 란 일반적으로 특정 data sample이 자신이 속한 cluster에 속해있는 것이 얼마나 적절한지를 정량화하는 지표를 가리킴.  
 
-단점은 계산 복잡도로 $O(N^2T)$를 가짐. 여기서 $N$은 샘플 수, $T$는 알고리즘 반복 횟수이다. 공간복잡도는 $O(N^2)$​​​​이다. 매우 복잡도가 높기 때문에 작은 데이터에서 그 사용이 제한된다.
+단점은 계산 복잡도로 $O(N^2T)$, 공간복잡도는 $O(N^2)$​​을 가짐. 
+
+* 여기서 $N$은 샘플 수,
+* $T$는 알고리즘 반복 횟수이다. ​​
+* 매우 복잡도가 높기 때문에 작은 데이터에서 그 사용이 제한된다.
 
 모든 데이터 샘플 간에 similarity를 계산하고 이를 기반으로 각 샘플  pair 에서 responsibility $r_{ik}$와 availability $a_{ik}$를 계산 (이들을 메시지를 보내는 것으로 표현)하고 이들로 구성된 2개의 matrix를 반복적으로 업데이트하여 clustering을 수행함.
 
@@ -278,17 +282,23 @@ Ref.: [Brendan J. Frey et al., “Clustering by Passing Messages Between Data Po
 
 ### similarity 계산
 
-sample $i$와 $j$의 similarity는 다음과 같은 Euclidean distance의 제곱에 음수를 취한 것임.
+sample $i$와 $k$의 similarity는 다음과 같은 Euclidean distance의 제곱에 음수를 취한 것임.
 
 $$
-s_{ik}= -\|\textbf{x}_{i}-\textbf{x}_{j}\|^2_2
+s_{ik}= -\|\textbf{x}_{i}-\textbf{x}_{k}\|^2_2
 $$
 
-여기서 $s_{kk}$는 위의 식으로 계산할 경우 0이지만, hyper-parameter로 지정한다. 0보다 작은 음수값으로 주어지며 ^^이 값이 작을수록 결과로 나오는 cluster의 수가 적어지게 된다.^^
+여기서 $s_{kk}$는 위의 식으로 계산할 경우 0이지만, hyper-parameter `preference`의 값으로 지정됨. 
 
-> \# of cluster를 명시적으로 설정하지 않고, $s_{kk}$를 통해 결과에서 나오는 cluster 수를 제어한다.  
+* `preference`는 보통 0보다 작은 음수값으로 주어짐.
+* scikit-learn에선 similarity matrix의 median이 기본값이며, cluster 수를 줄이려면 최소값을 직접 계산하여 지정함.
+* ^^`preference`로 지정된 값이 작을수록 결과로 나오는 cluster의 수가 적어지게 된다.^^
+* 반대로 커질수록 cluster수가 증가
 
-보통 similarity matrix의 최소값으로 설정됨 (커질수록 cluster수가 증가).
+> \# of cluster를 명시적으로 설정하지 않고, $s_{kk}$ (preference)를 통해 결과에서 나오는 cluster 수를 제어한다.  
+
+Similarity matrix에서 $s_{kk}$는 자기 자신과의 similarity로 원래는 계산으론 0이 되나, hyper-parameter `preference` 값으로 대체되어 sample $k$가 exemplar(cluster의 대표 sample)로 선택되기에 얼마나 적합한지를 나타낸다.
+즉, $s_{kk}$는 더 이상 자기 자신과의 유사도를 의미하지 않으므로, 다른 sample과의 similarity $s_{ik}$가 $s_{kk}$보다 커도 모순이 아니다.
 
 ---
 
@@ -296,7 +306,9 @@ $$
 
 > sample $\textbf{x}_i$ 가  
 > sample $\textbf{x}_k$ 를  
-> exemplar로 여기는 정도 (cluster의 중심으로 투표하는 responsibility) 를 나타냄.
+> exemplar (대표점)로 여기는 정도 (cluster의 중심으로 투표하는 responsibility) 를 나타냄.
+>
+> exemplar는 cluster를 대표하는 점으로, 실제 데이터 sample 중에서 선택된 것임.
 
 responsibility $r_{ik}$는  
 
@@ -309,10 +321,10 @@ responsibility $r_{ik}$는
 * target sample $\textbf{x}_k$와의 similarity와  
 * target sample $\textbf{x}_k$를 제외한 나머지 sample들간의 affinity(친화도)를 고려한다.
 
-> 자신과 성향이 유사한 사람에게 투표하는 것을 생각하면 similarity와 responsibility가 비례하는 관계임을 쉽게 이해할 수 있고,  
+> 자신과 성향이 유사한 사람에게 투표하는 것을 생각하면 **similarity와 responsibility가 비례하는 관계** 임을 쉽게 이해할 수 있고,  
 > 다른 후보에 대해 보다 높은 affinity를 가질 경우, $\textbf{x}_k$에 투표할 확률이 내려가는 점에서 뒤의 minus term도 이해할 수 있음.
 
-식은 다음과 같다.
+식은 다음과 같음:
 
 $$r_{ik}=s_{ik}-\underset{k^\prime \ne k}{\max}(a_{ik^\prime}+s_{ik^\prime})$$
 
