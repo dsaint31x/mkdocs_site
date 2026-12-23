@@ -40,7 +40,7 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
     * top-down으로 동작하는 `divisive clustering` 도 있으나 상대적으로 덜 사용됨.
 * Non-hierarchical Clustering
     * 특정 centroid(중심점)의 주변에 가까이 모여있는 것을 cluster라고 정의 : `k-means`
-    * continuous regions of high density (data points가 밀집되어 있는 연속된 영역)을 cluster라고 정의 : `DBSCAN`
+    * continuous regions of high density (data points가 밀집되어 있는 연속된 영역)을 cluster라고 정의 : `DBSCAN`, `Mean Shift`
 
 > Elliptical clustering에서 가장 많이 사용되는 Gaussian Mixture Model은 이 문서에서 다루지 않는다.  
 > Gaussian Mixture Model은 clustering 외의 분야에서도 많이 사용되는 probability model이다.  
@@ -418,6 +418,21 @@ $$
 --- 
 
 ---
+
+## Mean Shift
+
+Mean shift는 
+* 각 data point에서 출발한 탐색점을
+* 주변 데이터의 weighted mean(가중 평균)으로 반복 이동시켜,
+* 같은 mode(밀도의 극대점)에 도달한 data point들을 하나의 cluster로 묶는
+* density-based non-hierarchical clustering 기법.
+
+자세한 건 다음을 참고: [Mean Shift](https://ds31x.tistory.com/725)
+
+--- 
+
+---
+
 
 ## Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
 
