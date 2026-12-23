@@ -255,7 +255,9 @@ Ref.: [Brendan J. Frey et al., “Clustering by Passing Messages Between Data Po
 
 각 데이터 샘플들이 서로에게 메시지를 보내면서 일종의 투표를 수행하여 자신의 대표가 될 수 있는 데이터 샘플을 선택하여, 선택된 데이터 샘플을 중심으로 하여 다양한 크기의 cluster 가 생성되는 기법.
 
-> `affinity` 란 일반적으로 특정 data sample이 자신이 속한 cluster에 속해있는 것이 얼마나 적절한지를 정량화하는 지표를 가리킴.  
+> `affinity` 란
+> 일반적으로 특정 data sample이 자신이 속한 cluster에 속해있는 것이 얼마나 적절한지를 정량화하는 지표를 가리킴.
+> Clustering에선 similarity와 거의 비슷한 용도로 사용된다.
 
 단점은 계산 복잡도로 $O(N^2T)$, 공간복잡도는 $O(N^2)$​​을 가짐. 
 
