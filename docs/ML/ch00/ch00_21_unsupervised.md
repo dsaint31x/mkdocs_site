@@ -42,8 +42,9 @@ ML 또는 Data Mining으로 찾아낸 데이터들의 특성 또는 분포를 2�
 `Outlier Detection` (이상치 탐지)
 : 전체 데이터셋 내에서 비정상적인 패턴이나 관측치를 식별하는 task.  
 `Novelty Detection`과 매우 유사하나  
-* 차이점은 ***비정상적인 패턴과 관측치를 포함한 데이터로 모델 훈련*** 시키기 때문에
-* "훈련데이터셋"에 outlier(이상치)가 포함되어 있다는 점임.  
+:
+: * 차이점은 ***비정상적인 패턴과 관측치를 포함한 데이터로 모델 훈련*** 시키기 때문에
+: * "훈련데이터셋"에 outlier(이상치)가 포함되어 있다는 점임.  
 
 > Outlier Detection의 경우,
 > 대다수 샘플과 크게 차이가 나며 숫자가 매우 적은 outlier 데이터 instance를
@@ -71,12 +72,14 @@ novelty detection은 "정상 데이터" 만으로 모델을 훈련시켜 이후
 Dimensionality Reduction과 [Representation Learning](./ch00_00_intro.md#representation-learning-)들과 매우 밀접하게 연관되어 있다. 관점에 따라서는 `Dimensionality Reduction` 에 속하는 세부 분야라고도 볼 수 있다. 
 
 `Association Rule Learning`
-: 대규모 데이터셋에서 변수들 간의 의미 있는 연관성(association)을 발견하는 task.
-주로 거래 데이터(예: 장바구니 분석, Market Basket Analysis)에서 특정 아이템들이 함께 나타나는 규칙을 도출하는 데 활용된다.  
-예: "빵을 산 고객은 우유를 살 확률이 높다." → {빵} ⇒ {우유} (추천시스템)
+: 대규모 데이터셋에서 변수들 간의 의미 있는 연관성(association)을 발견하는 task.  
+: 주로 거래 데이터(예: 장바구니 분석, Market Basket Analysis)에서 특정 아이템들이 함께 나타나는 규칙을 도출하는 데 활용된다.  
+: 예: "빵을 산 고객은 우유를 살 확률이 높다." → {빵} ⇒ {우유} (추천시스템)
 주요 알고리즘으론 Apriori, Eclat 등이 있음.
 
 ## 대표적인 알고리즘들
+
+Clustering:
 
 * [k-Means, k-Medoids](https://dsaint31.me/mkdocs_site/ML/ch07/clustering/#k-means)
 * [Affinity Propagation Clustering](https://dsaint31.me/mkdocs_site/ML/ch07/clustering/#affinity-propagation-clustering)
@@ -85,10 +88,16 @@ Dimensionality Reduction과 [Representation Learning](./ch00_00_intro.md#represe
 * [Hierarchical Clustering](../ch07/clustering.md#hierarchical-clustering)
 * One-class SVM
 * Isolation Forest
+
+Dimensionality Reduction:
+
 * [Principal Component Analysis (PCA)](../ch06/ml_pca.md)
 * Kernel PCA
 * Locally Linear Embedding (LLE)
 * [t-Distributed Stochastic Neighbor Embedding (t-SNE)](../ch07/tSNE.md)
+
+Association Rule Learning
+
 * Apriori (A Priori, Association Rule Learning)
 * ECLAT (Equivalence Class Clustering and Bottom-Up, Association Rule Learning)
 
