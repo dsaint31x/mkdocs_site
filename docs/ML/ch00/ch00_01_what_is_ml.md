@@ -1,6 +1,22 @@
+---
+title: "Machine Learning (ML)이란?"
+description: "데이터로부터 학습하는 머신러닝의 개념, Arthur Samuel과 Tom Mitchell(E, T, P)의 정의, 그리고 ML의 4가지 핵심 구성요소(Representation, Evaluation, Optimization, Generalization)를 정리합니다."
+tags:
+  - machine learning
+  - ml
+  - arthur samuel
+  - tom mitchell
+  - introduction
+---
+
+![](./img/MLdef.webp)
+
 # Machine Learning (ML)이란?
 
-간단하게 말하면, ^^data로부터 computer가 학습(learning)을 하도록 프로그래밍하는 과학분야 또는 기술^^ 을 가리키는 용어임.
+
+간단하게 말하면,  
+^^data로부터 computer가 학습(learning)을 하도록 프로그래밍하는 과학분야 또는 기술^^  
+을 가리키는 용어임.
 
 좀 더 풀어서 애기하면, 
 
@@ -74,7 +90,7 @@ ML은 다음으로 구성된다고도 생각할 수 있다.
 
 - evaluation 에서 원하는(또는 요구되는) 기준(성능)을 
 ***최적으로 만족시키기 위한 조건(~ model의 *parameter, weight*)*** 을 **찾는 방법**.
-- 좀 더 기술적으로 애기하면, model의 parameter(or weight)를 evaluation에서 원하는 수준의 좋은 metric 수치를 얻도록 update하는 방법.
+- 좀 더 기술적으로 기하면, model의 parameter(or weight)를 evaluation에서 원하는 수준의 좋은 metric 수치를 얻도록 update하는 방법.
     - Gradient Descent, Adam 등.
 
 **Generalization**
