@@ -366,7 +366,7 @@ $$a_{kk}=\sum_{i^\prime ne k}\max(0,r_{i^\prime k})$$
 1. similarity matrix계산
 2. responsibility matrix 계산
 3. availability matrix 계산
-4. ^^responsibility matrix 와 availability matrix가 수렴할 때^^ 까지 2,3번 반복.
+4. ^^responsibility matrix 와 availability matrix가 수렴할 때^^ 까지 3,4번 반복.
 5. responsibility matrix 와 availability matrix를 더해 criterion matrix를 계산하고 주대각성분 $r_{kk}+a_{kk}$ 가 0 이상인 경우, sample $\textbf{x}_k$가 cluster의 대표가 된다.
 
 ---
@@ -380,14 +380,16 @@ $$a_{kk}=\sum_{i^\prime ne k}\max(0,r_{i^\prime k})$$
 `Preference`
 : 각 data point들이 얼마다 exemplar로 선택될 가능성이 높은지를 지정하는 것으로,  
 높은 값을 부여할수록 더 많은 data point들이 exemplar가 되어서 그 결과 작은 클러스터가 더 많이 생기게 됨.  
-반대로 preference가 작을수록, 적은 수의 사이즈가 큰 클러스터가 만들어지는 경향이 있음.
+반대로 preference가 작을수록(음으로 커질수록), **적은 수의 사이즈가 큰 클러스터** 가 만들어지는 경향이 있음.
 
-> Preference는 위의 수식에서 Similarity Matrix의 main diagonal $s_{kk}$을 가리키고 있음.
+> Preference는 위의 수식에서 Similarity Matrix의 main diagonal $s_{kk}$ 에 할당됨.
 
 **Damping factor** $\lambda$
 : 반복되는 Responsibility Matrix와 Availability Matrix의 업데이트에서  
 Damping factor는 Exponential weighted average를 적용할 때 필요한 hyper-parameter임.  
-Exponential weighted average를 적용하여 noise에 좀 더 robust하게 해주며, 동시에 값들이 numerical oscillations (진자현상)을 보이지 않도록 막아줄 수 있다. 적절한 damping factor를 지정할 경우 보다 빨리 그리고 안정적으로 수렴하게 됨.
+Exponential weighted average를 적용하여 noise에 좀 더 robust하게 해주며,  
+동시에 값들이 numerical oscillations (진자현상)을 보이지 않도록 막아줄 수 있음.  
+적절한 damping factor를 지정할 경우 보다 빨리 그리고 안정적으로 수렴하게 됨.
 
 $$
 \begin{aligned}r_{t+1}(i, k) = \lambda\cdot r_{t}(i, k) + (1-\lambda)\cdot r_{t+1}(i, k) \\
@@ -399,9 +401,9 @@ $$
 ### Summary of Affinity Propagation Clustering
 
 * k-Means와는 다르게 `k`를 지정하지 않아도 된다는 장점이 있음.
-* 하지만, `preference`의 조정이 명시적인 `k` 지정보다 어려울 수 있음.
+* 하지만, `preference`의 조정이 명시적인 `k` 지정보다 어려울 수 있기 때문에...
     * 그리고 k-Means에서 `k`를 결정하는 문제는 효과적인 heuristic 한 방법이 있어서 실제로 k-Means보다 쉽다고 하기 어려움.
-* 클러스터의 경계를 나눌 때는 k-Means처럼 centroid 사이의 가운데 지점을 기준으로 나누는 것이 아닌, 각 클러스터의 크기와 주변 점들과의 affinity를 고려해서 클러스터 경계를 나눔. : 실제 사용이 더 어려움. 
+* 클러스터의 경계를 나눌 때는 k-Means처럼 centroid 사이의 가운데 지점을 기준으로 나누는 것이 아닌, 각 클러스터의 크기와 주변 점들과의 affinity를 고려해서 클러스터 경계를 나눔 : 사실 실제 사용이 더 어려운 편임.
 
 요약하면, 
 
