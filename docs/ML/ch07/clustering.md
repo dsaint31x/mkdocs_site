@@ -124,10 +124,11 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
         * Manhattan distance 를 사용하는 K-Medoids의 경우 네모 모양의 cluster에서 잘 동작.
         * K-Medoids 가 Non-spherical cluster 의 경우를 잘 다루긴 하지만, 초승달 모양과 같이 복잡한 경우는 여전히 성능이 떨어짐.     
 * 각 그룹의 size나 density가 다를 경우 부정확한 결과가 나오기 쉬움.
-    *  size나 density가 많이 차이나는 경우, 
+    *  size (~speread, 퍼진 정도)나 density가 많이 차이나는 경우, 
     * `K`값을 크게 하여 여러 cluster로 우선 나누고, 
-    * 이들을 다시 합치는 접근법이 효과적. 
-    * 단, 여러 cluster를 합치는 방법은 Hierarchical Clustering 등의 다른 방법을 이용.
+    * 이들을 다시 합치는 접근법이 효과적.
+    * K-Means가 ***등분산 그룹을 가정*** 하고 있기 때문임.
+    * 단, 여러 cluster를 합치는 방법은 Hierarchical Clustering 등의 다른 방법을 이용해야 함.
 * high dimensional data에서는 효과가 떨어짐. 
     * 사전에 PCA등으로 dimensionality reduction을 수행이 필요.
 
@@ -149,10 +150,11 @@ Clustering은 크게 두가지 종류로 나뉨 (cluster를 무엇으로 정의�
 ![](./img/kmeans_cons_local_pattern.png){width="400"}
 </figure>
 
-> 원 모양에서만 K-Means는 가장 잘 동작하기 때문에,  
+> **원(Circle) 모양에서만 K-Means는 가장 잘 동작** 하기 때문에,  
 > 가급적 K-Means를 적용하기 전에 dataset에  
 > PCA 등의 Dimensionality Reduction을 수행하거나, 
-> standardization 이나 min-max scaling 등의 Feature Scaling 을 해주는 게 좋다.  
+> standardization 이나 min-max scaling 등의 Feature Scaling 을 해주는 게 좋다.
+>  
 > 물론 이 역시 원래 독특한 패턴(convex가 아닌)의 shape를 가지는 cluster의 경우엔 효과가 없지만...
 
 보다 자세한 내용은 다음 URL을 참고 : 
