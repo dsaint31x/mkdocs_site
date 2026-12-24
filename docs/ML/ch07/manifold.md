@@ -1,6 +1,6 @@
 # Manifold and Manifold Learning
 
-ML에서 manifold란,  
+## ML에서 manifold 란,  
 
 * ^^고차원 공간에 내재된 저차원 구조(해당 구조가 선형일 경우 subspace, 비선형일 경우 manifold라 불림)^^ 로 
 * 실제 ^^dataset의 data points를 대부분 포함(포함이 아닌 경우라도 해당 subspace근처에 대부분의 data points가 존재)하고 있는 것^^ 을 가리킴.
