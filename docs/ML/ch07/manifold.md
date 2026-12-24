@@ -31,9 +31,11 @@ ML에서 manifold란,
 
 **Topology**  
 : topology(위상수학)은  
-"찢거나(cutting) 붙이지(gluing) 않는 연속적 변형(continuous deformation; bending, stretching, shrinking 등)을 가해도  
-invariant하게 유지(or 보존)되는 공간의 성질(connectedness;연결성, compactness;콤팩트성 등 topological invariant;위상적 불변량)과,  
+"찢거나(cutting) 붙이지(gluing) 않는  
+**연속적 변형(continuous deformation; bending, stretching, shrinking 등)** 을 가해도  
+invariant하게 유지(or 보존)되는 공간의 성질(connectedness;연결성, compactness;콤팩트성 등 **topological invariant**;위상적 불변량)과,  
 이같은 topological property(위상적 성질) 규정하는 **열린집합 구조(open set structure)** 를 연구하는 분야"다. 
+
     * 찢거나 붙이는 연산은 제외됨.
     * open set(열린집합) 구조의 가장 대표적인 모델이 open $n$-ball 임.
 
@@ -59,13 +61,15 @@ invariant하게 유지(or 보존)되는 공간의 성질(connectedness;연결성
 > * ***neighbor를 정의하는 방법*** 이 topology라고 생각하면 된다.  
 
 **Open set 이란**
-: 특정 점의 neighborhood(이웃) 를 추상화한 개념으로 다음을 만족함  
+: 특정 점의 neighborhood(이웃) 를 추상화한 개념으로 다음을 만족함
+
     * empty set과 open set의 전체집합도 open set임.  
     * 즉, open set 을 Union시켜도 open set 임.  
     * 유한한 갯수의 open set을 intersection시켜도 open set임.
 
 **N-ball 이란**
 : $n$차원의 metric space 또는 Euclidean space에서 N-ball(또는 $n$-ball)은 중심 $x$ 에서 반지름 $r$ 미만(또는 이하)인 점들의 집합을 가리킴.
+
     * 열린 공(open $n$-ball): $B_r(x) = \{ y \in \mathbb{R}^n : \Vert{}y - x\Vert{} < r \}$
     * 차원별 직관:
         * $n = 1$: 열린 구간 $(x-r, x+r)$
