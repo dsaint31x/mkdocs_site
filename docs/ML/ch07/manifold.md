@@ -106,20 +106,30 @@ invariant하게 유지(or 보존)되는 공간의 성질(connectedness;연결성
 ## Manifold Learning
 
 > ***Modeling the `manifold` on which the training instances lie*** ;  
-> this is called ***Manifold Learning***. 
+> this is called ***Manifold Learning***.
 
-Manifold Learning은 Unsupervised learning에서 매우 큰 부분을 차지하며, 
+좀 더 쉽게 말하면,  
+
+* 고차원 데이터가 놓인 저차원 구조를 찾아
+* 샘플 간 관계(특히 국소적 이웃 구조)를 최대한 보존하는 저차원 representation을 학습하는 것이
+* Manifold Learning이다.
+* 단, 기법에 따라 전역 구조 보존 비중은 차이가 남.
+
+Manifold Learning은 **Unsupervised learning에서 매우 큰 부분** 을 차지하며, 
 
 * Dimensional Reduction, 
 * Data Visualization, 
 * Representative Learning 등에 많이 사용됨.
 
-Manifold Learning은 다음의 두 가설에 의존한다. 
+Manifold Learning은 다음의 두 가설에 의존한다.
 
 1. Manifold Hypothesis
 2. Smoothness Hypothesis
 
-* 위의 2가설은 모든 machine learning에서의 prior로 사용되는 가설이다.
+* 위의 둘은 엄격하게 말하면 모든 ML의 보편적 prior는 아니나,
+* 많은 ML 알고리즘이 의존하는 inductive bias임.
+* 특히, 고차원 연속 데이터(이미지·신호 등)의 표현학습·차원축소에서의 기본 가정임
+  (정형/이산 데이터나 불연속 경계에서는 성립하지 않을 수 있음).
 
 ---
 
@@ -170,7 +180,8 @@ Higher dimensional data 를 그대로 사용하면,
 * meaningful manifold를 잘 찾아낸다면, 
 * 같은 데이터로도 충분히 probability distribution 을 찾아낼 수 있음.
 
-대부분의 경우, lower dimensional representation이 ML등에서 task를 쉽게 풀 수 있도록 해준다 (이는 manifold hypothesis에 대한 implicit assumption이라고 불림.).  
+대부분의 경우, lower dimensional representation이 ML등에서 task를 쉽게 풀 수 있도록 해준다  
+(이는 manifold hypothesis에 대한 implicit assumption이라고 불림.).  
 ***하지만 아닌 경우도 있다.*** 
 
 ![](../img/ch07/manifold_learning.png)
