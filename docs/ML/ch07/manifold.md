@@ -3,9 +3,9 @@
 ML에서 manifold란,  
 
 * ^^고차원 공간에 내재된 저차원 구조(해당 구조가 선형일 경우 subspace, 비선형일 경우 manifold라 불림)^^ 로 
-* 실제 ^^dataset의 data points를 대부분 포함(아닌 경우도 해당 subspace근처에 data points가 존재)하고 있는 것^^ 을 가리킴.
+* 실제 ^^dataset의 data points를 대부분 포함(포함이 아닌 경우라도 해당 subspace근처에 대부분의 data points가 존재)하고 있는 것^^ 을 가리킴.
 
-> manifold는 주로 비선형인 경우를 지칭하나, subspace가 linearity를 만족하는 특별한 manifold라고도 볼 수 있음.  
+> manifold는 주로 비선형인 경우를 지칭함: subspace는 linearity를 만족하는 특별한 manifold라고도 볼 수 있음.  
 > (위상)수학적으로는 보다 엄격한 정의가 있으나...  
 > DL이나 ML을 하는 입장에서는 이 정도면 충분할 듯.
 
@@ -30,7 +30,14 @@ ML에서 manifold란,
 ### 참고
 
 **Topology**  
-: topology(위상수학)은 ‘물체의 모양을 바꿔도 (구부리기, 늘리기, 줄이기 등등) 변하지 않는 기하학적 성질 (연결성 또는 연속성 등. open-set에 해당하는 N-Ball로 생각해도 됨) 등을 연구하는 분야’다.  
+: topology(위상수학)은  
+"찢거나(cutting) 붙이지(gluing) 않는 연속적 변형(continuous deformation; bending, stretching, shrinking 등)을 가해도  
+invariant하게 유지(or 보존)되는 공간의 성질(connectedness;연결성, compactness;콤팩트성 등 topological invariant;위상적 불변량)과,  
+이같은 topological property(위상적 성질) 규정하는 **열린집합 구조(open set structure)** 를 연구하는 분야"다. 
+    * 찢거나 붙이는 연산은 제외됨.
+    * open set(열린집합) 구조의 가장 대표적인 모델이 open $n$-ball 임.
+
+> 위상수학(topology)은 공간을 찢거나 붙이지 않고 연속적으로 변형해도 유지되는 성질과 그 구조를 다루는 수학 분야.
 
 <figure markdown>
 ![isotopy의 전형적 예](../img/ch07/Mug_and_Torus_morph.gif){align=center}
@@ -51,11 +58,23 @@ ML에서 manifold란,
 > * `open-set`은 일반적으로 ^^특정 data point의 neighbors^^ 를 의미 (open-set은 neighbor를 abstraction!)하며  
 > * ***neighbor를 정의하는 방법*** 이 topology라고 생각하면 된다.  
 
-**Open set이란**
+**Open set 이란**
 : 특정 점의 neighborhood(이웃) 를 추상화한 개념으로 다음을 만족함  
-: * empty set과 open set의 전체집합도 open set임.  
-: * 즉, open set 을 Union시켜도 open set 임.  
-: * 유한한 갯수의 open set을 intersection시켜도 open set임.
+    * empty set과 open set의 전체집합도 open set임.  
+    * 즉, open set 을 Union시켜도 open set 임.  
+    * 유한한 갯수의 open set을 intersection시켜도 open set임.
+
+**N-ball 이란**
+: $n$차원의 metric space 또는 Euclidean space에서 N-ball(또는 $n$-ball)은 중심 $x$ 에서 반지름 $r$ 미만(또는 이하)인 점들의 집합을 가리킴.
+    * 열린 공(open $n$-ball): $B_r(x) = \{ y \in \mathbb{R}^n : \Vert{}y - x\Vert{} < r \}$
+    * 차원별 직관:
+        * $n = 1$: 열린 구간 $(x-r, x+r)$
+        * $n = 2$: 원판 내부(경계선 제외)$
+        * n = 3$: 구 내부(표면 제외)
+        * $n \ge 4$: 고차원 초구(hypersphere)의 내부
+
+**Openset 과 N-ball**
+: 위상수학에서 점 $x$ 를 중심으로 한 open $n$-ball $B_r(x)$ 가 집합 $U$ 안에 통째로 포함된다면($B_r(x) \subseteq U$), $U$ 를 open set으로 간주함.
 
 보다 자세한 건 다음 ULR을 참고: 
 [Topological Space](topological_space.md)
@@ -64,9 +83,9 @@ ML에서 manifold란,
 
 **Manifold 의 특징.**
 
-- 일반적으로 nonlinear structure를 가짐.
-- entangled로 존재(복잡하게 얽히고 접혀 있는 상태)하므로 이를 lower dimensionality로 disentangle시켜야 함.
-- 하지만, 특정 data sample 근처의 좁은 영역 만으로 볼 경우엔 linearity를 가짐 (또는 linear하다고 approximation할 수 있음.)
+- 일반적으로 **nonlinear structure** 를 가짐.
+- **entangled** 로 존재(복잡하게 얽히고 접혀 있는 상태)하므로 이를 **lower dimensionality로 disentangle시켜야 함.**
+- 하지만, 특정 data sample 근처의 **좁은 영역 만으로 볼 경우엔 linearity** 를 가짐 (또는 linear하다고 approximation할 수 있음.)
 
 
 **ML 또는 DL 관점에서의 이해**
